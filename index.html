@@ -1,25 +1,57 @@
-<header>
-    <h1>Mi panel actividades h1</h1>
-    <nav>
-        <a href="#youtube">BUTON DE YOUTUBE</a>
+<!DOCTYPE html>
+<html lang="es">
 
-        <a href="#arroz">venta</a>
-    </nav>
-</header>
-<main>
-    <section id="tareas"> 
-    <ul>
-        <li>estructura en main <button>completar</button></li>
-        <li>estructuras</li>
-    </ul>
-    <p>
-        entrega el 
-        <time datetime="2026-11-30">30 de noviembre</time>
-    </p>
-    </section>
-</main>
-<form action="Empresa de facebook"><button>facebook</button>entrar</form>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi panel de actividades</title>
 
-<footer>
-    <p>Hecho con HTML</p>
-</footer>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Mi panel de actividades</h1>
+    </header>
+
+    <main>
+
+        <section>
+            <h2>Tareas de hoy</h2>
+
+            <ul>
+                <li>Comprar café <span class="badge-prioridad">alta</span></li>
+                <li>Preparar el informe <span class="badge-prioridad">media</span></li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Nueva tarea</h2>
+
+            <form>
+                <label for="titulo">Título de la tarea</label>
+                <input type="text" id="titulo" required maxlength="80">
+
+                <label for="descripcion">Descripción</label>
+                <textarea id="descripcion"></textarea>
+
+                <label for="prioridad">Prioridad</label>
+                <select id="prioridad">
+                    <option>baja</option>
+                    <option>media</option>
+                    <option>alta</option>
+                </select>
+
+                <button>Crear tarea</button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Panel de actividades, hecho con HTML</p>
+    </footer>
+
+</body>
+</html>
