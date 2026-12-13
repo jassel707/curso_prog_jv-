@@ -1,13 +1,23 @@
 const lista = 
 document.querySelector("#lista-tareas")
 ;
+ 
+let tareas = [];
 
-const tareas = [
- { titulo: "comprar cafe", prioridad:
-   "media", estado: "pendiente"  },
- { titulo: "Leer", prioridad: "baja",
-  estado: "completada" }
-];   
+async function cargarTareas() {
+  try {
+    const respuesta = await fetch("datos/actividades.json");
+    if (!respuesta.ok) {
+      throw new Error("No se pudo cargar");
+    }
+    tareas = await respuesta.json();
+    renderTareas();
+  } catch (error) {
+    aviso.textContent = "No se pudieron cargar las tareas. Intenta recargar.";
+  }
+}
+
+cargarTareas();
 
 function renderTareas() {
   lista.innerHTML = "";
