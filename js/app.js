@@ -1,49 +1,31 @@
-// La lista de tareas: un arreglo de objetos.
+const lista = 
+document.querySelector("#lista-tareas")
+;
+
 const tareas = [
-  { titulo: "Comprar café", prioridad: "alta", estado: "pendiente" },
-  { titulo: "Leer", prioridad: "baja", estado: "completada" }
-];
+ { titulo: "comprar cafe", prioridad:
+   "media", estado: "pendiente"  },
+ { titulo: "Leer", prioridad: "baja",
+  estado: "completada" }
+];   
 
-// Comprobar si el título es válido.
-function esTituloValido(titulo) {
-  return titulo.length >= 3 && titulo.length <= 80;
-}
+function renderTareas() {
+  lista.innerHTML = "";
 
-// Crear una tarea nueva.
-function crearTarea(titulo, prioridad) {
-  if (!esTituloValido(titulo)) {
-    console.log("Título no válido");
-    return false;
+  if (tareas.length === 0) {
+    lista.innerHTML = "<li>No hay tareas. Crea la primera.</li>";
+    return;
   }
 
-  tareas.push({
-    titulo: titulo,
-    prioridad: prioridad,
-    estado: "pendiente"
-  });
-
-  return true;
-}
-
-// Contar las tareas pendientes.
-function contarPendientes() {
-  return tareas.filter(t => t.estado === "pendiente").length;
-}
-
-// Listar todas las tareas en la consola.
-function listar() {
-  for (const t of tareas) {
-    
+  for (const tarea of tareas) {
+    const li = document.createElement("li");
+    li.textContent = `${tarea.titulo} (${tarea.prioridad})`;
+    li.classList.add("tarea");
+    if (tarea.estado === "completada") {
+      li.classList.add("hecha");
+    }
+    lista.append(li);
   }
 }
 
-// Comprobar que todo funciona.
-listar();
-
-console.log("Crear tarea:", crearTarea("Preparar informe", "media"));
-
-listar();
-
-console.log("Crear tarea inválida:", crearTarea("ab", "baja"));
-
-console.log("Total de pendientes:", contarPendientes());
+renderTareas();
